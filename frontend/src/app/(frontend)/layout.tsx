@@ -25,10 +25,29 @@ const poppins = localFont({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  title: { default: `${site.name} | Fleet tracking & telematics in Ghana`, template: `%s | ${site.name}` },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3001'),
+  title: { default: `${site.name} | Vehicle tracking & fleet intelligence in Ghana and West Africa`, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { siteName: site.name, type: 'website', locale: 'en_GH' },
+  keywords: [
+    'vehicle tracking Ghana',
+    'GPS tracking',
+    'fleet management',
+    'AI dashcam',
+    'fuel monitoring',
+    'asset tracking',
+    'telematics West Africa',
+    'Obuasi',
+  ],
+  // The picture shown when the site is shared on WhatsApp, LinkedIn, Facebook, X...
+  openGraph: {
+    siteName: site.name,
+    type: 'website',
+    locale: 'en_GH',
+    title: `${site.name} | ${site.tagline}`,
+    description: site.description,
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: `${site.name}: ${site.tagline}` }],
+  },
+  twitter: { card: 'summary_large_image', title: `${site.name} | ${site.tagline}`, images: ['/og-image.jpg'] },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -38,10 +57,34 @@ export const metadata: Metadata = {
   },
 }
 
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  legalName: site.legalName,
+  url: site.website,
+  logo: `${site.website}/icon.png`,
+  slogan: site.tagline,
+  description: site.description,
+  email: site.email,
+  telephone: [site.phone, site.phone2],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'House No. A0-155-3621, New Baakoyeden',
+    addressLocality: 'Obuasi',
+    addressCountry: 'GH',
+  },
+  areaServed: 'West Africa',
+  parentOrganization: { '@type': 'Organization', name: site.parentCompany.name, url: site.parentCompany.url },
+  sameAs: [site.linkedin],
+}
+
 export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
-      <body>
+    <html lang="en" className={poppins.variable} suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        {/* Business details for Google (name, contacts, address, parent company) */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">
           Skip to content
         </a>

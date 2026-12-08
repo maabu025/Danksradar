@@ -66,7 +66,12 @@ async function handle<T extends Base>(strapi: Core.Strapi, ctx: Ctx, opts: Optio
     sales
       ? sendEmail({ to: sales, subject: opts.alertSubject(data), html: fieldsTable(clean), replyTo: data.email })
       : Promise.resolve(),
-    sendEmail({ to: data.email, subject: 'We received your message', html: confirmationHtml(data.fullName, opts.confirmWhat) }),
+    sendEmail({
+      to: data.email,
+      subject: `We've received your ${opts.confirmWhat} | Danksradar`,
+      html: confirmationHtml(data.fullName, opts.confirmWhat),
+      replyTo: sales, // replies reach the sales team, not the no-reply address
+    }),
   ]);
 
   ctx.status = 200;

@@ -7,6 +7,7 @@ import { formEndpoints } from '@/lib/api'
 import { Button } from '../ui/Button'
 import { Input, Select, Textarea } from '../ui/Field'
 import { FormError, FormSuccess } from './FormStatus'
+import { PrivacyNote } from './PrivacyNote'
 import { captchaFrom, Turnstile } from './Turnstile'
 import { formToObject, useFormSubmit } from './useFormSubmit'
 
@@ -74,6 +75,7 @@ export function DemoRequestForm() {
       <Button type="submit" disabled={status === 'sending'} className="w-full md:w-auto">
         {status === 'sending' ? 'Sending…' : 'Request my demo'}
       </Button>
+        <PrivacyNote />
     </form>
   )
 }

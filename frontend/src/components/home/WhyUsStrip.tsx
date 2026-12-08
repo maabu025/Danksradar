@@ -44,7 +44,7 @@ export function WhyUsStrip() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] text-purple uppercase">Why Danksradar</p>
-            <h2 className="mt-2 text-3xl font-bold md:text-4xl">Fleet headaches? Sorted.</h2>
+            <h2 className="mt-2 text-3xl font-bold md:text-4xl">Fleet headaches? <span className="text-grad-light">Sorted.</span></h2>
           </div>
           <div className="flex gap-2">
             <button

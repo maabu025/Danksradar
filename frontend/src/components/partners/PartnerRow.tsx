@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 import type { Partner } from '@/types'
 
 import { CountUp } from '../fx/CountUp'
@@ -11,10 +13,23 @@ export function PartnerRow({ partner, flip }: { partner: Partner; flip?: boolean
   return (
     <article id={partner.slug} className="grid scroll-mt-28 items-center gap-8 md:grid-cols-2 lg:gap-14">
       <div className={`relative ${flip ? 'md:order-2' : ''}`}>
-        <ImagePlaceholder src={partner.image} alt={`${partner.name} products`} className="img-zoom aspect-[30/19] w-full" />
-        <div className="absolute bottom-4 left-4 rounded-xl bg-white/95 p-1 shadow-lg">
-          <PartnerLogo partner={partner} showName={!partner.logo} />
-        </div>
+        {partner.image || !partner.logo ? (
+          <>
+            <ImagePlaceholder src={partner.image} alt={`${partner.name} products`} className="img-zoom aspect-[30/19] w-full" />
+            <div className="absolute bottom-4 left-4 rounded-xl bg-white/95 p-1 shadow-lg">
+              <PartnerLogo partner={partner} showName={!partner.logo} />
+            </div>
+          </>
+        ) : (
+          // no photo: the partner's logo becomes the picture
+          <div className="group relative grid aspect-[30/19] w-full place-items-center overflow-hidden rounded-xl border border-lav bg-white shadow-sm">
+            <div aria-hidden className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-lav blur-2xl" />
+            <div aria-hidden className="absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-orange/10 blur-2xl" />
+            <div className="relative h-1/3 w-2/3 transition-transform duration-500 group-hover:scale-105">
+              <Image src={partner.logo} alt={`${partner.name} logo`} fill className="object-contain" sizes="(max-width: 768px) 70vw, 400px" />
+            </div>
+          </div>
+        )}
       </div>
 
       <div>
@@ -46,7 +61,7 @@ export function PartnerRow({ partner, flip }: { partner: Partner; flip?: boolean
         )}
 
         <ButtonLink href={`/partners/${partner.slug}`} className="mt-7">
-          View {partner.name} products →
+          Learn more about {partner.name} →
         </ButtonLink>
       </div>
     </article>

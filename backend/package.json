@@ -12,7 +12,10 @@
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "seed:update": "node scripts/seed.js --update",
+    "cleanup": "node scripts/cleanup.js",
+    "setup-env": "node scripts/setup-env.js"
   },
   "dependencies": {
     "@strapi/database": "5.63.0",

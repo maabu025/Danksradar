@@ -13,7 +13,7 @@ const services = ['Live GPS tracking', 'AI video telematics', 'Fuel monitoring',
 export default function RequestDemoPage() {
   return (
     <>
-      <PageHero eyebrow="Request a demo" title="See Danksradar in action" text="Answer a few quick questions and we'll set up a demo for your fleet." />
+      <PageHero eyebrow="Request a demo" title="See Danksradar in action" highlight="in action" text="Answer a few quick questions and we'll set up a demo for your fleet." />
       <section className="section">
         <div className="container-page grid gap-10 lg:grid-cols-[2fr_1fr]">
           <div className="rounded-2xl border border-lav p-6 md:p-8">

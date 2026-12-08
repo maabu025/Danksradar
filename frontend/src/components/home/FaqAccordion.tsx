@@ -7,10 +7,11 @@ import { ButtonLink } from '../ui/Button'
 export function FaqAccordion() {
   return (
     <section className="section">
-      <div className="container-page grid gap-10 lg:grid-cols-[2fr_1fr]">
-        <div>
-          <p className="text-xs font-semibold tracking-[0.2em] text-purple uppercase">FAQ</p>
-          <h2 className="mt-2 mb-8 text-3xl font-bold md:text-4xl">Questions, answered.</h2>
+      <div className="container-page">
+        {/* heading sits above both columns, so the support box lines up with the first question */}
+        <p className="text-xs font-semibold tracking-[0.2em] text-purple uppercase">FAQ</p>
+        <h2 className="mt-2 mb-8 text-3xl font-bold md:text-4xl">Questions, <span className="text-grad-light">answered.</span></h2>
+        <div className="grid items-start gap-10 lg:grid-cols-[2fr_1fr]">
           <div className="divide-y divide-lav rounded-2xl border border-lav">
             {faqs.map((f) => (
               <details key={f.question} className="group px-6 py-5 transition-colors hover:bg-lav/50">
@@ -24,7 +25,6 @@ export function FaqAccordion() {
               </details>
             ))}
           </div>
-        </div>
 
         <aside className="h-fit rounded-2xl bg-lav p-8">
           <h3 className="text-xl font-bold">Still have a question?</h3>
@@ -36,6 +36,7 @@ export function FaqAccordion() {
             </ButtonLink>
           </div>
         </aside>
+        </div>
       </div>
     </section>
   )

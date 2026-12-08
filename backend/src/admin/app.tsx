@@ -1,5 +1,6 @@
 import type { StrapiApp } from '@strapi/strapi/admin';
 
+import favicon from './extensions/favicon.png';
 import logo from './extensions/logo.png';
 
 // Danksradar branding for the admin panel
@@ -7,7 +8,7 @@ export default {
   config: {
     auth: { logo },
     menu: { logo },
-    head: { favicon: logo },
+    head: { favicon },
     tutorials: false,
     notifications: { releases: false },
     translations: {

@@ -23,8 +23,8 @@ Needs **Node.js 22 or newer**.
 
 ```bash
 npm install
-cp .env.example .env     # set DATABASE_PASSWORD and replace every "tobemodified" secret
-npm run develop          # first start creates all the tables
+cp .env.example .env     
+npm run develop          
 ```
 
 Open http://localhost:1337/admin and create the first admin account.

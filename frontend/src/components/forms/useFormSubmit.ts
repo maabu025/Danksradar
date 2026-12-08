@@ -27,6 +27,8 @@ export function useFormSubmit(endpoint: string) {
         setFieldErrors(fe)
         setError(json.error ?? 'Something went wrong.')
         setStatus('error')
+        // a spam-check token works only once, so get a fresh one for the next try
+        window.turnstile?.reset()
         return false
       }
       setStatus('sent')

@@ -3,6 +3,7 @@ import { CtaBand } from '@/components/home/CtaBand'
 import { FaqAccordion } from '@/components/home/FaqAccordion'
 import { HeroSlideshow } from '@/components/home/HeroSlideshow'
 import { IndustriesTabs } from '@/components/home/IndustriesTabs'
+import { LiveRadar } from '@/components/home/LiveRadar'
 import { LogoMarquee } from '@/components/home/LogoMarquee'
 import { PartnersSlideshow } from '@/components/home/PartnersSlideshow'
 import { SolutionsGrid } from '@/components/home/SolutionsGrid'
@@ -41,11 +42,12 @@ export default async function HomePage() {
       <StatsBand partnerCount={partners.length} />
       <LogoMarquee partners={partners} />
       <WhyUsStrip />
+      <LiveRadar />
       <section className="section">
         <div className="container-page">
           <SectionHeader
             eyebrow="Our solutions"
-            title="Solutions"
+            title="Solutions" highlight="Solutions"
             text="From basic tracking to advanced AI video and industrial telematics, covering vehicles, drivers, equipment, cargo and people."
           />
           <SolutionsGrid limit={6} />

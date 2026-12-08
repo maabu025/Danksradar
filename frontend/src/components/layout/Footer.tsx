@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { navigation } from '@/data/navigation'
 import { getPartners, getSiteSettings } from '@/lib/content'
 
+import { LinkedInIcon, WhatsAppIcon } from '../ui/BrandIcons'
 import { Logo } from './Logo'
 
 export async function Footer() {
@@ -13,9 +14,26 @@ export async function Footer() {
         <div className="space-y-4">
           <Logo onDark />
           <p className="text-sm">{site.tagline}</p>
-          <a href={site.linkedin} target="_blank" rel="noreferrer" className="link-slide text-sm hover:text-white">
-            LinkedIn
-          </a>
+          <div className="flex gap-3">
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Danksradar on LinkedIn"
+              className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition duration-300 hover:-translate-y-1 hover:bg-[#0A66C2]"
+            >
+              <LinkedInIcon className="h-5 w-5" />
+            </a>
+            <a
+              href={`https://wa.me/${site.whatsapp}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Chat with Danksradar on WhatsApp"
+              className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition duration-300 hover:-translate-y-1 hover:bg-[#25D366]"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+            </a>
+          </div>
           <p className="text-xs">
             A subsidiary of{' '}
             <a href={site.parentCompany.url} className="underline hover:text-white" target="_blank" rel="noreferrer">

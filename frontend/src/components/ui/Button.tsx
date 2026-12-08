@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from 'react'
 type Variant = 'primary' | 'outline' | 'dark' | 'light'
 
 const styles: Record<Variant, string> = {
-  primary: 'bg-purple text-white hover:bg-electric',
+  primary: 'bg-orange text-white hover:bg-orange-dark',
   outline: 'border-2 border-purple text-purple hover:bg-lav',
   dark: 'bg-deep text-white hover:bg-purple',
   light: 'bg-white text-deep hover:bg-lav',

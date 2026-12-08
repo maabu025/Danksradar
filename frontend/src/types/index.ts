@@ -11,9 +11,13 @@ export type Solution = {
   slug: string
   title: string
   summary: string
+  /** Two-sentence summary shown on the Solutions page */
+  overview?: string
+  /** Product categories shown on the solution's own page */
+  productCategories?: ProductCategory[]
   icon: string
   image?: string
-  /** Full list of features, shown on the Solutions page */
+  /** Full list of features, shown on the solution's own page */
   points: string[]
   /** "Ideal for" tags */
   idealFor?: string[]
@@ -38,9 +42,27 @@ export type Partner = {
   stats?: { value: string; label: string }[]
   /** Short selling points shown on the Partners page */
   highlights?: string[]
+  /** ---- The partner's own page ---- */
+  /** Paragraphs about the company */
+  about?: string[]
+  /** Key facts shown under the banner, e.g. Founded 1998 */
+  facts?: { label: string; value: string }[]
+  /** What the company makes or offers */
+  offerings?: { icon: string; title: string; text: string }[]
+  /** Short history, oldest first */
+  milestones?: { year: string; text: string }[]
+  /** What the partnership means for Danksradar customers */
+  forCustomers?: string[]
 }
 
-export type ProductCategory = 'GPS trackers' | 'AI dashcams' | 'Asset trackers' | 'Fleet software'
+export type ProductCategory =
+  | 'GPS trackers'
+  | 'AI dashcams'
+  | 'Asset trackers'
+  | 'Personal trackers'
+  | 'Sensors & accessories'
+  | 'Fleet software'
+  | 'Services'
 
 export type Product = {
   slug: string
@@ -53,6 +75,8 @@ export type Product = {
   image?: string
   /** Real cut-out photo of the device (transparent PNG), shown instead of the illustration. */
   photo?: string
+  /** Where the card links to, when it isn't the product's own page (e.g. Radar 360) */
+  href?: string
 }
 
 export type Platform = {

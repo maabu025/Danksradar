@@ -1,11 +1,16 @@
 import type { Solution } from '@/types'
 
 // The 10 solutions from the Danksradar company profile.
-// summary = one line for the cards; points = the full list on the Solutions page.
+// summary = one line for the cards; overview = the short summary on the Solutions page;
+// points = the full list on each solution's own page (/solutions/<slug>);
+// productCategories = which products to show on that page.
 export const solutions: Solution[] = [
   {
     slug: 'fleet-tracking',
-    image: '/images/profile/truck-sunset.jpg',
+    overview:
+      'See every vehicle live on a map, with trip history, instant alerts and automatic reports. Find out where the fleet is wasting time or money, and dispatch smarter.',
+    productCategories: ['GPS trackers', 'Fleet software'],
+    image: '/images/v2/sol-fleet-tracking.jpg',
     title: 'Fleet Tracking & Management',
     summary: 'Live GPS tracking, alerts, dashboards and reports.',
     icon: '🚚',
@@ -19,7 +24,10 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'vehicle-security',
-    image: '/images/profile/security-agent.jpg',
+    overview:
+      'Stop a stolen vehicle remotely and get it back faster. Jamming detection, driver ID, backup trackers and our 24/7 response centre add extra layers of protection.',
+    productCategories: ['GPS trackers'],
+    image: '/images/v2/gain-08-operator.jpg',
     title: 'Vehicle Security & Theft Response',
     summary: 'Remote immobilisation, recovery and 24/7 monitoring.',
     icon: '🔒',
@@ -35,7 +43,10 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'video-telematics',
-    image: '/images/profile/video-driver.jpg',
+    overview:
+      'AI dashcams watch the road and the driver, and warn of fatigue, distraction and hazards in real time. Recorded video settles incidents and claims quickly.',
+    productCategories: ['AI dashcams'],
+    image: '/images/v2/sol-video-telematics.jpg',
     title: 'Video Telematics & AI Driver Safety',
     summary: 'AI dashcams that spot fatigue, distraction and hazards.',
     icon: '🎥',
@@ -50,7 +61,10 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'driver-performance',
-    image: '/images/solutions/driver.jpg',
+    overview:
+      'Scorecards show who drives safely and who needs help, and structured coaching improves behaviour. Working hours and audit-ready records keep you compliant.',
+    productCategories: ['AI dashcams', 'Fleet software'],
+    image: '/images/v2/sol-driver-performance-v2.jpg',
     title: 'Driver Performance & Compliance',
     summary: 'Scorecards, coaching and audit-ready records.',
     icon: '🏅',
@@ -64,7 +78,10 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'managed-monitoring',
-    image: '/images/profile/dashcam-device.jpg',
+    overview:
+      'Our trained agents watch your fleet\'s safety and security events around the clock, step in when a driver shows signs of fatigue, and handle video review and coaching for you.',
+    productCategories: ['AI dashcams'],
+    image: '/images/v2/sol-managed-coaching.jpg',
     title: 'Managed Monitoring & Coaching Services',
     summary: 'Trained agents watching your fleet, 24/7.',
     icon: '🎧',
@@ -78,6 +95,9 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'fuel-maintenance',
+    overview:
+      'Track fuel use and catch theft, cut idling, and keep vehicles healthy with engine diagnostics, service alerts and digital inspections.',
+    productCategories: ['GPS trackers', 'Fleet software'],
     image: '/images/profile/fuel-device.jpg',
     title: 'Fuel, Maintenance & Vehicle Health',
     summary: 'Stop fuel theft and keep every vehicle running.',
@@ -94,7 +114,10 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'asset-monitoring',
-    image: '/images/profile/asset-containers.jpg',
+    overview:
+      'Track trailers, containers, machinery and generators, even when they have no power of their own. Cold-chain sensors protect food and medicines in transit.',
+    productCategories: ['Asset trackers'],
+    image: '/images/v2/sol-asset-monitoring.jpg',
     title: 'Asset, Equipment & Cargo Monitoring',
     summary: 'Trailers, containers, machinery and cold-chain cargo.',
     icon: '📦',
@@ -113,7 +136,10 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'warehouse-safety',
-    image: '/images/solutions/asset.jpg',
+    overview:
+      'Make forklifts and warehouses safer with operator access control, pre-use checks, impact sensors and AI that warns operators of people in their path.',
+    productCategories: [],
+    image: '/images/v2/sol-warehouse-safety.jpg',
     title: 'Warehouse & Material-Handling Safety',
     summary: 'Safer forklifts, with AI pedestrian detection.',
     icon: '🏗️',
@@ -128,7 +154,10 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'specialised',
-    image: '/images/profile/specialised-motorbike.jpg',
+    overview:
+      'Solutions for motorbikes and e-bikes, electric vehicles, car-sharing, usage-based insurance and lone-worker safety.',
+    productCategories: ['GPS trackers'],
+    image: '/images/v2/sol-specialised-v6.jpg',
     title: 'Specialised Solutions',
     summary: 'Two-wheelers, EVs, car-sharing, insurance and lone workers.',
     icon: '🏍️',
@@ -143,7 +172,10 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'integration',
-    image: '/images/solutions/fleet.jpg',
+    overview:
+      'Connect tracking data to your business systems with open APIs, and let us look after SIMs, device settings and firmware, all on one cloud platform.',
+    productCategories: ['Fleet software'],
+    image: '/images/v2/sol-integration.jpg',
     title: 'Integration, Connectivity & Device Management',
     summary: 'Open APIs, managed SIMs and one cloud platform.',
     icon: '🔗',
@@ -160,6 +192,8 @@ export const solutions: Solution[] = [
     ],
   },
 ]
+
+export const getSolution = (slug: string) => solutions.find((s) => s.slug === slug)
 
 // Pain points for the "Why Danksradar" strip on the home page.
 // Each clip lives in /public/videos/why-us (swap in real footage with the same file names).

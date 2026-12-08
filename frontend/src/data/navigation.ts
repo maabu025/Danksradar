@@ -1,29 +1,24 @@
 import type { NavItem } from '@/types'
 
-// Main menu. "Management Platforms" is the main item;
-// "Products & Services" sits in its pop-up menu.
+// Main menu. Radar 360 (our platform) lives on the Solutions page;
+// "Products & Services" is its own item.
 export const navigation: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Solutions', href: '/solutions' },
   {
-    label: 'Management Platforms',
-    href: '/management-platforms',
+    label: 'Products & Services',
+    href: '/products',
     menu: [
-      {
-        title: 'Platforms',
-        links: [
-          { label: 'Tracksolid (Jimi IoT)', href: '/management-platforms#tracksolid' },
-          { label: 'Targa Telematics platform', href: '/management-platforms#targa' },
-          { label: 'Lytx DriveCam', href: '/management-platforms#lytx' },
-        ],
-      },
       {
         title: 'Products & Services',
         links: [
           { label: 'GPS trackers', href: '/products?category=GPS%20trackers' },
           { label: 'AI dashcams', href: '/products?category=AI%20dashcams' },
           { label: 'Asset trackers', href: '/products?category=Asset%20trackers' },
+          { label: 'Personal trackers', href: '/products?category=Personal%20trackers' },
+          { label: 'Sensors & accessories', href: '/products?category=Sensors%20%26%20accessories' },
           { label: 'Fleet software', href: '/products?category=Fleet%20software' },
+          { label: 'Services', href: '/products?category=Services' },
           { label: 'View all products & services →', href: '/products' },
         ],
       },
@@ -36,10 +31,9 @@ export const navigation: NavItem[] = [
       {
         title: 'Our partners',
         links: [
-          { label: 'Jimi IoT', href: '/partners/jimi-iot' },
-          { label: 'Targa Telematics', href: '/partners/targa-telematics' },
           { label: 'Teltonika', href: '/partners/teltonika' },
-          { label: 'Lytx', href: '/partners/lytx' },
+          { label: 'Jimi IoT', href: '/partners/jimi-iot' },
+          { label: 'Wialon', href: '/partners/wialon' },
         ],
       },
     ],

@@ -55,7 +55,7 @@ export function Navbar() {
         overHero ? 'border-b border-transparent bg-transparent' : 'border-b border-lav bg-white/95 backdrop-blur'
       }`}
     >
-      <nav className="container-page flex h-20 items-center justify-between gap-6" aria-label="Main">
+      <nav className="flex h-20 w-full items-center justify-between gap-6 px-4 md:px-6" aria-label="Main">
         <Logo onDark={overHero} />
 
         {/* desktop links */}

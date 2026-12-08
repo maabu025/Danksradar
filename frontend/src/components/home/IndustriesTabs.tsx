@@ -5,39 +5,39 @@ import { useEffect, useState } from 'react'
 
 import { ButtonLink } from '../ui/Button'
 
-// Change the wording or pictures here. Pictures live in /public/images.
+// Change the wording or pictures here. Pictures live in /public/images/industries.
 const industries = [
   {
     name: 'Logistics & haulage',
-    image: '/images/solutions/fleet.jpg',
+    image: '/images/v2/gain-07-cargo-port.jpg',
     title: 'Keep every load moving',
     text: 'Live location, routes and stops for every truck, so you can plan better and answer customers in seconds.',
     points: ['Live tracking and trip history', 'Fuel and idling reports', 'Alerts for speeding and route changes'],
   },
   {
     name: 'Mining & construction',
-    image: '/images/solutions/asset.jpg',
+    image: '/images/industries/serve-mining.jpg',
     title: 'Protect heavy machines and sites',
     text: 'Track equipment, generators and vehicles on and off site, and know the moment something moves when it shouldn’t.',
     points: ['Geofences around sites and pits', 'Engine hours for maintenance', 'Battery-powered asset trackers'],
   },
   {
     name: 'Public transport & schools',
-    image: '/images/solutions/driver.jpg',
+    image: '/images/v2/sol-video-telematics.jpg',
     title: 'Every passenger home safely',
     text: 'AI cameras watch for fatigue, phone use and distraction, and warn the driver before it becomes an accident.',
     points: ['Driver fatigue and distraction alerts', 'Video of every incident', 'Arrival times parents and riders can trust'],
   },
   {
     name: 'Taxis & ride-hailing',
-    image: '/images/solutions/theft.jpg',
+    image: '/images/v2/gain-01-recovered.jpg',
     title: 'Know where every car is, all the time',
     text: 'Stop unauthorised trips, recover stolen vehicles fast and settle disputes with video evidence.',
     points: ['Remote engine cut-off', 'Theft and tamper alerts', 'Dashcam footage on demand'],
   },
   {
     name: 'Insurance',
-    image: '/images/solutions/insurance.jpg',
+    image: '/images/v2/gain-04-safer-drivers.jpg',
     title: 'Price risk on real driving',
     text: 'Driving-behaviour data and crash detection help insurers reward safe drivers and handle claims faster.',
     points: ['Crash detection and reconstruction', 'Driver scoring', 'Faster, fairer claims'],
@@ -59,11 +59,11 @@ export function IndustriesTabs() {
   const item = industries[active]
 
   return (
-    <section className="section bg-lav" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section className="section overflow-hidden bg-lav" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="container-page">
         <div className="mb-8 max-w-4xl">
           <p className="text-xs font-semibold tracking-[0.2em] text-purple uppercase">Industries</p>
-          <h2 className="mt-2 text-3xl font-bold md:text-4xl">Built for every road</h2>
+          <h2 className="mt-2 text-3xl font-bold md:text-4xl">Built for <span className="text-grad-light">every road</span></h2>
         </div>
 
         <div role="tablist" aria-label="Industries" className="mb-8 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
@@ -91,15 +91,15 @@ export function IndustriesTabs() {
           ))}
         </div>
 
-        <div role="tabpanel" className="grid items-center gap-8 md:grid-cols-2 lg:gap-14">
-          <div className="relative aspect-[30/19] overflow-hidden rounded-3xl shadow-xl">
+        <div role="tabpanel" className="grid items-center gap-8 lg:grid-cols-[3fr_2fr] lg:gap-14">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
             {industries.map((ind, i) => (
               <Image
                 key={ind.name}
                 src={ind.image}
                 alt={ind.name}
                 fill
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 60vw"
                 className={`object-cover transition-all duration-[900ms] ease-out ${
                   i === active ? 'scale-100 opacity-100' : 'scale-110 opacity-0'
                 }`}

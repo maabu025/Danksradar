@@ -11,7 +11,7 @@ type Props = {
 }
 
 /**
- * Shows the real device photo when there is one (centred on a soft lavender backdrop, never cropped),
+ * Shows the real device photo when there is one (centred on a soft blue-grey backdrop, never cropped),
  * otherwise the category illustration.
  */
 export function ProductImage({ product, className = 'h-44', sizes = '(max-width: 768px) 100vw, 400px' }: Props) {
@@ -19,14 +19,14 @@ export function ProductImage({ product, className = 'h-44', sizes = '(max-width:
 
   return (
     <div
-      className={`group/photo relative overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#F3EEFF_70%)] ${className}`}
+      className={`group/photo relative overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_35%,#ffffff_0%,#eef3f8_75%)] ${className}`}
     >
       <Image
         src={product.photo}
         alt={product.name}
         fill
         sizes={sizes}
-        className="object-contain p-6 drop-shadow-[0_14px_18px_rgba(36,20,70,0.18)] transition-transform duration-500 group-hover/photo:scale-105"
+        className="object-contain p-6 drop-shadow-[0_14px_18px_rgba(14,30,51,0.18)] transition-transform duration-500 group-hover/photo:scale-105"
       />
     </div>
   )

@@ -6,8 +6,9 @@ type Props = { src?: string; alt: string; className?: string; label?: string }
 export function ImagePlaceholder({ src, alt, className = 'h-40', label = 'Image' }: Props) {
   if (src) {
     return (
-      <div className={`relative overflow-hidden rounded-xl ${className}`}>
-        <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
+      // the shimmer behind the picture shows while it loads
+      <div className={`img-loading relative overflow-hidden rounded-xl ${className}`}>
+        <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" quality={70} />
       </div>
     )
   }

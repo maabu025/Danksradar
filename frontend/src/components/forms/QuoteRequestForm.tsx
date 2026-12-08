@@ -7,6 +7,7 @@ import { formEndpoints } from '@/lib/api'
 import { Button } from '../ui/Button'
 import { Input, Textarea } from '../ui/Field'
 import { FormError, FormSuccess } from './FormStatus'
+import { PrivacyNote } from './PrivacyNote'
 import { captchaFrom, Turnstile } from './Turnstile'
 import { formToObject, useFormSubmit } from './useFormSubmit'
 
@@ -36,6 +37,7 @@ export function QuoteRequestForm({ product }: { product: string }) {
       <Button type="submit" disabled={status === 'sending'} className="w-full">
         {status === 'sending' ? 'Sending…' : 'Request a quote'}
       </Button>
+        <PrivacyNote />
     </form>
   )
 }
