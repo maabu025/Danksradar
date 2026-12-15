@@ -55,7 +55,7 @@ export default async function PartnerPage({ params }: Props) {
             <h1 className="mt-5 text-4xl leading-tight font-bold md:text-6xl">{name}</h1>
             <p className="mt-5 max-w-2xl text-lg text-lav md:text-xl">{partner.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              {partner.website && (
+              {partner.website && partner.slug !== 'wialon' && (
                 <a
                   href={partner.website}
                   target="_blank"
